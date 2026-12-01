@@ -15,7 +15,7 @@ Respostas às questões da Figura 6.2 (Sommerville, 2019, p. 150):
 - **Como será documentado?** Este ADR e o diagrama em [docs/arquitetura.md](../arquitetura.md).
 
 **Pressupostos e restrições:**
-- Projeto individual, com uma semana de prazo.
+- Projeto individual, com poucos dias de prazo (entrega em 03/12/2026).
 - Java 21 e Maven; dados em memória nesta versão.
 - O código será escrito com ajuda de um agente de IA, então a regra de arquitetura precisa ser simples e fácil de verificar na revisão.
 
@@ -37,9 +37,18 @@ Regra: **cada camada só chama a camada imediatamente abaixo**, e **nenhum acess
 
 ### Padrão de projeto pretendido: Observer
 
-- **Problema:** quando uma sessão é agendada, os jogadores precisam ser avisados (RF-07). Se `SessaoService` chamar o console diretamente, a regra de negócio fica presa à interface e não dá para testar o aviso nem trocar o canal (console hoje, talvez e-mail no futuro).
+- **Problema:** quando uma sessão é agendada, os jogadores precisam ser avisados (RF-05). Se `SessaoService` chamar o console diretamente, a regra de negócio fica presa à interface e não dá para testar o aviso nem trocar o canal (console hoje, talvez e-mail no futuro).
 - **Solução:** `SessaoService` mantém uma lista de `OuvinteDeSessao` e chama `sessaoAgendada(sessao)` em cada um. O aviso no console é só um ouvinte; nos testes, um ouvinte falso conta as notificações.
 - **Consequência:** serviço e interface ficam desacoplados e o aviso é testável. Em troca, o fluxo fica menos óbvio de ler (a chamada "some" numa lista de ouvintes) e é preciso lembrar de registrar o ouvinte na inicialização.
+
+## Alternativas consideradas
+
+| Alternativa | Por que não foi escolhida |
+|---|---|
+| **Tudo numa classe só** (menu, regras e dados juntos) | Mais rápido de escrever, mas viola o RNF-02 (trocar o armazenamento exigiria mexer nas regras) e dificulta testar as regras sem o console (RNF-03). |
+| **MVC** | Serve para várias formas de visualizar os mesmos dados (Sommerville, 2019, Fig. 6.5). Aqui há uma única interface de console, então o controlador seria código a mais sem ganho. |
+| **Cliente-servidor (API REST + cliente)** | Exigiria servidor, rede e mais dependências; não cabe no prazo e traz ponto único de falha e dependência da rede sem necessidade (Sommerville, 2019, Fig. 6.13). |
+| **Camadas** ✅ | Separa interface, regras e dados com pouco código e permite testar o serviço sozinho. Escolhida. |
 
 ## Consequências
 
