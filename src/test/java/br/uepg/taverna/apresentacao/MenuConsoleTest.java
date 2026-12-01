@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 
 class MenuConsoleTest {
   @Test
-  void deveMostrarOpcaoSairEEscanearEntradaZero() {
+  void deveExibirOpcaoSairQuandoEntradaZero() {
     ByteArrayOutputStream saida = new ByteArrayOutputStream();
     MenuConsole menu = new MenuConsole(
         new Scanner("0\n"),
