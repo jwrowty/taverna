@@ -8,7 +8,7 @@ Esse ticket deixa em aberto: marcar para quem? Pode ser no passado? Duas sessõe
 
 ## Ticket reescrito
 
-**Título:** Agendar sessão de uma campanha (RF-04, RF-07)
+**Título:** Agendar sessão de uma campanha (RF-04, RF-05)
 
 **Objetivo e para quem:** permitir que o **mestre** marque a data e a hora da próxima sessão de uma campanha, e que todos os jogadores daquela campanha sejam avisados.
 
@@ -17,7 +17,7 @@ Esse ticket deixa em aberto: marcar para quem? Pode ser no passado? Duas sessõe
 2. Agendar para uma data e hora **no passado** lança `IllegalArgumentException` com a mensagem "A sessão precisa ser no futuro" e nada é salvo.
 3. Se a campanha **já tem** sessão no mesmo dia, o agendamento é recusado com a mensagem "Já existe sessão neste dia".
 4. ID de campanha inexistente gera erro "Campanha não encontrada".
-5. Depois de agendar, **cada jogador** da campanha recebe exatamente um aviso (RF-07). Campanha sem jogadores: nenhum aviso, sem erro.
+5. Depois de agendar, **cada jogador** da campanha recebe exatamente um aviso (RF-05). Campanha sem jogadores: nenhum aviso, sem erro.
 
 **RNF mensurável:** com 1.000 sessões já cadastradas, agendar uma nova (incluindo a checagem de conflito de dia) leva **menos de 200 ms** (ligado ao RNF-01).
 

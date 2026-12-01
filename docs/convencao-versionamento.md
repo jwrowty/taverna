@@ -15,10 +15,13 @@
 - **Commits:** mensagem curta no imperativo, com o número do item: `feat(#4): valida data no passado`.
 
 ### 3. Fusão (merge)
-- Toda fusão na `main` é por **pull request**.
-- O PR precisa de: (a) CI verde, (b) parecer do **agente revisor** anexado como comentário, (c) **aprovação humana minha**, depois de ler o diff e o parecer.
-- **Quem integra:** só eu clico em "Merge". O agente nunca faz merge.
-- Tipo de merge: **squash**, para manter um commit por tarefa na `main`.
+- Toda fusão na `main` é por **pull request** (exceto a configuração inicial).
+- Sem colega para revisar, cada PR tem **autorrevisão registrada**:
+  - **Descrição do PR** (modelo em `.github/pull_request_template.md`): RF/história ligado, como testei e checklist da definição de pronto marcado.
+  - **Comentário meu no PR, antes do merge**, dizendo o que conferi e o que mudei depois de conferir (ou por que não mudei nada).
+- Em **pelo menos um PR** (o da H3), o parecer do **agente revisor** é colado como comentário, com a minha decisão sobre cada apontamento: aceito ou rejeitado, e por quê.
+- **Quem integra:** só eu clico em "Merge", com o CI verde. O agente nunca faz merge.
+- Tipo de merge: **merge commit** (mantém no histórico o commit de teste antes do código, que é a evidência de TDD).
 
 ### 4. Teste e lint antes de integrar
 - Localmente, antes de abrir o PR: `mvn verify`.
