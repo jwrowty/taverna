@@ -28,7 +28,9 @@ Exemplo principal: **item 4 — H3, agendar sessão**, seguindo os critérios da
 
 | Data | Requisito testado | Resultado esperado | Aprovado/reprovado | Observação |
 |---|---|---|---|---|
-| | | | | |
+| 01/12/2026 | RF-01, RF-02 (H1) | Cadastrar "Teste/Daggerheart/Jhony/5" e listar: aparece com 0 jogadores | Aprovado | Teste manual no console |
+| 01/12/2026 | RF-02 (H1) | Listar sem campanhas: "Nenhuma campanha cadastrada" | Aprovado | Teste manual no console |
+| 01/12/2026 | RF-01 (H1) | Cadastrar com limite 9: recusado com mensagem de erro | Aprovado | Teste manual no console |
 
 ## 5. Cronograma previsto
 
