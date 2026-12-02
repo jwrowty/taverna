@@ -135,7 +135,7 @@ class CampanhaServiceTest {
   }
 
   @Test
-  void rf03_deveAceitarJogadoresAteOLimiteDaCampanha() {
+  void rf03_deveAceitarJogadoresAteLimiteDaCampanha() {
     UUID idCampanha = criarCampanha("Astravia", 2);
 
     campanhaService.adicionarJogador(idCampanha, "Aragorn");

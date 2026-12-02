@@ -39,6 +39,7 @@ public class MenuConsole {
     while (true) {
       saida.println("1 - Cadastrar campanha");
       saida.println("2 - Listar campanhas");
+      saida.println("3 - Adicionar jogador");
       saida.println("0 - Sair");
       if (!entrada.hasNextLine()) {
         return;
@@ -47,6 +48,7 @@ public class MenuConsole {
       switch (opcao) {
         case "1" -> cadastrarCampanha();
         case "2" -> listarCampanhas();
+        case "3" -> adicionarJogador();
         case "0" -> {
           return;
         }
@@ -89,6 +91,47 @@ public class MenuConsole {
     for (Campanha campanha : campanhas) {
       saida.println(campanha.getNome() + " - " + campanha.getSistema()
           + " - " + campanha.getJogadores().size() + " jogadores");
+    }
+  }
+
+  private void adicionarJogador() {
+    if (campanhaService == null) {
+      throw new IllegalStateException("Servico de campanhas nao configurado");
+    }
+
+    var campanhas = campanhaService.listarCampanhas();
+    if (campanhas.isEmpty()) {
+      saida.println("Nenhuma campanha cadastrada");
+      return;
+    }
+    for (int indice = 0; indice < campanhas.size(); indice++) {
+      Campanha campanha = campanhas.get(indice);
+      saida.println((indice + 1) + " - " + campanha.getNome() + " - "
+          + campanha.getSistema() + " - " + campanha.getJogadores().size() + " jogadores");
+    }
+
+    saida.println("Numero da campanha:");
+    String numeroTexto = lerLinha();
+    int numeroCampanha;
+    try {
+      numeroCampanha = Integer.parseInt(numeroTexto);
+    } catch (NumberFormatException excecao) {
+      saida.println("Numero de campanha invalido");
+      return;
+    }
+    if (numeroCampanha < 1 || numeroCampanha > campanhas.size()) {
+      saida.println("Numero de campanha invalido");
+      return;
+    }
+
+    saida.println("Nome do jogador:");
+    String nomeJogador = lerLinha();
+    try {
+      campanhaService.adicionarJogador(
+          campanhas.get(numeroCampanha - 1).getId(), nomeJogador);
+      saida.println("Jogador adicionado");
+    } catch (IllegalArgumentException excecao) {
+      saida.println(excecao.getMessage());
     }
   }
 

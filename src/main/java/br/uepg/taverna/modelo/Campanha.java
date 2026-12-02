@@ -84,4 +84,13 @@ public class Campanha {
   public List<String> getJogadores() {
     return Collections.unmodifiableList(jogadores);
   }
+
+  /**
+   * Adiciona o nome de um jogador à campanha.
+   *
+   * @param nome nome do jogador
+   */
+  public void adicionarJogador(String nome) {
+    jogadores.add(nome);
+  }
 }
