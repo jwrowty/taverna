@@ -3,9 +3,12 @@ package br.uepg.taverna.apresentacao;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import br.uepg.taverna.repositorio.CampanhaRepositorioEmMemoria;
+import br.uepg.taverna.repositorio.SessaoRepositorioEmMemoria;
 import br.uepg.taverna.servico.CampanhaService;
+import br.uepg.taverna.servico.SessaoService;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.time.Clock;
 import java.util.Scanner;
 import org.junit.jupiter.api.Test;
 
@@ -13,12 +16,15 @@ class MenuConsoleCampanhaTest {
   @Test
   void rf02_deveMostrarOpcoesComListaVazia() {
     ByteArrayOutputStream saida = new ByteArrayOutputStream();
-    CampanhaService campanhaService =
-        new CampanhaService(new CampanhaRepositorioEmMemoria());
+    CampanhaRepositorioEmMemoria campanhaRepositorio = new CampanhaRepositorioEmMemoria();
+    CampanhaService campanhaService = new CampanhaService(campanhaRepositorio);
+    SessaoService sessaoService = new SessaoService(
+        campanhaRepositorio, new SessaoRepositorioEmMemoria(), Clock.systemDefaultZone());
     MenuConsole menu = new MenuConsole(
         new Scanner("2\n0\n"),
         new PrintStream(saida),
-        campanhaService);
+        campanhaService,
+        sessaoService);
 
     menu.executar();
 
@@ -31,12 +37,15 @@ class MenuConsoleCampanhaTest {
   @Test
   void rf01_deveCadastrarCampanhaComZeroJogadores() {
     ByteArrayOutputStream saida = new ByteArrayOutputStream();
-    CampanhaService campanhaService =
-        new CampanhaService(new CampanhaRepositorioEmMemoria());
+    CampanhaRepositorioEmMemoria campanhaRepositorio = new CampanhaRepositorioEmMemoria();
+    CampanhaService campanhaService = new CampanhaService(campanhaRepositorio);
+    SessaoService sessaoService = new SessaoService(
+        campanhaRepositorio, new SessaoRepositorioEmMemoria(), Clock.systemDefaultZone());
     MenuConsole menu = new MenuConsole(
         new Scanner("1\nAstravia\nDaggerheart\nJhony\n5\n2\n0\n"),
         new PrintStream(saida),
-        campanhaService);
+        campanhaService,
+        sessaoService);
 
     menu.executar();
 

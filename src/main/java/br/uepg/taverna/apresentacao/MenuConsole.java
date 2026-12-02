@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.Objects;
 import java.util.Scanner;
 
 /** Menu interativo da aplicacao. */
@@ -20,27 +21,6 @@ public class MenuConsole {
   private final PrintStream saida;
   private final CampanhaService campanhaService;
   private final SessaoService sessaoService;
-
-  /**
-   * Cria o menu com os fluxos de entrada e saida informados.
-   *
-   * @param entrada fluxo de entrada do menu
-   * @param saida fluxo de saida do menu
-   */
-  public MenuConsole(Scanner entrada, PrintStream saida) {
-    this(entrada, saida, null, null);
-  }
-
-  /**
-   * Cria o menu com os fluxos e o serviço de campanhas informados.
-   *
-   * @param entrada fluxo de entrada do menu
-   * @param saida fluxo de saida do menu
-   * @param campanhaService serviço de campanhas
-   */
-  public MenuConsole(Scanner entrada, PrintStream saida, CampanhaService campanhaService) {
-    this(entrada, saida, campanhaService, null);
-  }
 
   /**
    * Cria o menu com os fluxos e os servicos informados.
@@ -57,8 +37,8 @@ public class MenuConsole {
       SessaoService sessaoService) {
     this.entrada = entrada;
     this.saida = saida;
-    this.campanhaService = campanhaService;
-    this.sessaoService = sessaoService;
+    this.campanhaService = Objects.requireNonNull(campanhaService);
+    this.sessaoService = Objects.requireNonNull(sessaoService);
   }
 
   /** Exibe o menu ate que a opcao de sair seja selecionada. */
@@ -87,10 +67,6 @@ public class MenuConsole {
   }
 
   private void cadastrarCampanha() {
-    if (campanhaService == null) {
-      throw new IllegalStateException("Servico de campanhas nao configurado");
-    }
-
     saida.println("Nome da campanha:");
     String nome = lerLinha();
     saida.println("Sistema de RPG:");
@@ -109,9 +85,6 @@ public class MenuConsole {
   }
 
   private void listarCampanhas() {
-    if (campanhaService == null) {
-      throw new IllegalStateException("Servico de campanhas nao configurado");
-    }
     var campanhas = campanhaService.listarCampanhas();
     if (campanhas.isEmpty()) {
       saida.println("Nenhuma campanha cadastrada");
@@ -124,10 +97,6 @@ public class MenuConsole {
   }
 
   private void adicionarJogador() {
-    if (campanhaService == null) {
-      throw new IllegalStateException("Servico de campanhas nao configurado");
-    }
-
     var campanhas = campanhaService.listarCampanhas();
     if (campanhas.isEmpty()) {
       saida.println("Nenhuma campanha cadastrada");
@@ -165,10 +134,6 @@ public class MenuConsole {
   }
 
   private void agendarSessao() {
-    if (campanhaService == null || sessaoService == null) {
-      throw new IllegalStateException("Servico de sessoes nao configurado");
-    }
-
     var campanhas = campanhaService.listarCampanhas();
     if (campanhas.isEmpty()) {
       saida.println("Nenhuma campanha cadastrada");
