@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import br.uepg.taverna.modelo.Campanha;
 import br.uepg.taverna.repositorio.CampanhaRepositorioEmMemoria;
 import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -78,5 +79,80 @@ class CampanhaServiceTest {
     campanhaService.cadastrarCampanha("Zorya", "D&D", "Jhony", 8);
 
     assertEquals(2, campanhaService.listarCampanhas().size());
+  }
+
+  @Test
+  void rf03_deveAdicionarJogadorPeloNomeNaCampanha() {
+    UUID idCampanha = criarCampanha("Astravia", 2);
+
+    campanhaService.adicionarJogador(idCampanha, "Aragorn");
+
+    assertEquals(List.of("Aragorn"), buscarCampanha(idCampanha).getJogadores());
+  }
+
+  @Test
+  void rf03_deveRecusarJogadorQuandoCampanhaEstaCheiaSemAlterarCampanha() {
+    UUID idCampanha = criarCampanha("Astravia", 2);
+    campanhaService.adicionarJogador(idCampanha, "Aragorn");
+    campanhaService.adicionarJogador(idCampanha, "Legolas");
+
+    IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+        () -> campanhaService.adicionarJogador(idCampanha, "Gimli"));
+
+    assertEquals("Campanha cheia", erro.getMessage());
+    assertEquals(List.of("Aragorn", "Legolas"), buscarCampanha(idCampanha).getJogadores());
+  }
+
+  @Test
+  void rf03_deveRecusarNomeRepetidoNaCampanhaSemAlterarCampanha() {
+    UUID idCampanha = criarCampanha("Astravia", 2);
+    campanhaService.adicionarJogador(idCampanha, "Aragorn");
+
+    IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+        () -> campanhaService.adicionarJogador(idCampanha, "Aragorn"));
+
+    assertEquals("Jogador já está na campanha", erro.getMessage());
+    assertEquals(List.of("Aragorn"), buscarCampanha(idCampanha).getJogadores());
+  }
+
+  @Test
+  void rf03_deveRecusarCampanhaInexistente() {
+    IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+        () -> campanhaService.adicionarJogador(UUID.randomUUID(), "Aragorn"));
+
+    assertEquals("Campanha não encontrada", erro.getMessage());
+    assertTrue(campanhaService.listarCampanhas().isEmpty());
+  }
+
+  @Test
+  void rf03_deveRecusarNomeVazioSemAlterarCampanha() {
+    UUID idCampanha = criarCampanha("Astravia", 2);
+
+    assertThrows(IllegalArgumentException.class,
+        () -> campanhaService.adicionarJogador(idCampanha, ""));
+
+    assertTrue(buscarCampanha(idCampanha).getJogadores().isEmpty());
+  }
+
+  @Test
+  void rf03_deveAceitarJogadoresAteOLimiteDaCampanha() {
+    UUID idCampanha = criarCampanha("Astravia", 2);
+
+    campanhaService.adicionarJogador(idCampanha, "Aragorn");
+    campanhaService.adicionarJogador(idCampanha, "Legolas");
+
+    assertEquals(List.of("Aragorn", "Legolas"), buscarCampanha(idCampanha).getJogadores());
+  }
+
+  private UUID criarCampanha(String nome, int limiteJogadores) {
+    campanhaService.cadastrarCampanha(nome, "Daggerheart", "Jhony", limiteJogadores);
+    return campanhaService.listarCampanhas().get(0).getId();
+  }
+
+  private Campanha buscarCampanha(UUID idCampanha) {
+    return campanhaService.listarCampanhas().stream()
+        .filter(campanha -> campanha.getId().equals(idCampanha))
+        .findFirst()
+        .orElseThrow();
   }
 }
