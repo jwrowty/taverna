@@ -4,8 +4,9 @@ import br.uepg.taverna.modelo.Campanha;
 import br.uepg.taverna.repositorio.CampanhaRepositorio;
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
 
-/** Implementa as regras de cadastro e consulta de campanhas. */
+/** Implementa as regras de cadastro, consulta e adição de jogadores às campanhas. */
 public class CampanhaService {
   private final CampanhaRepositorio campanhaRepositorio;
 
@@ -47,5 +48,28 @@ public class CampanhaService {
     return campanhaRepositorio.listar().stream()
         .sorted(Comparator.comparing(Campanha::getNome, String.CASE_INSENSITIVE_ORDER))
         .toList();
+  }
+
+  /**
+   * Adiciona um jogador à campanha após validar a entrada e o limite.
+   *
+   * @param idCampanha identificador da campanha
+   * @param nome nome do jogador
+   */
+  public void adicionarJogador(UUID idCampanha, String nome) {
+    Campanha campanha = campanhaRepositorio.buscarPorId(idCampanha)
+        .orElseThrow(() -> new IllegalArgumentException("Campanha não encontrada"));
+
+    if (nome == null || nome.isBlank()) {
+      throw new IllegalArgumentException("Nome do jogador não pode ser vazio");
+    }
+    if (campanha.getJogadores().contains(nome)) {
+      throw new IllegalArgumentException("Jogador já está na campanha");
+    }
+    if (campanha.getJogadores().size() >= campanha.getLimiteJogadores()) {
+      throw new IllegalArgumentException("Campanha cheia");
+    }
+
+    campanha.adicionarJogador(nome);
   }
 }
