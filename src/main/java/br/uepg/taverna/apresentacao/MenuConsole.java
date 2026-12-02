@@ -1,5 +1,7 @@
 package br.uepg.taverna.apresentacao;
 
+import br.uepg.taverna.modelo.Campanha;
+import br.uepg.taverna.servico.CampanhaService;
 import java.io.PrintStream;
 import java.util.Scanner;
 
@@ -7,6 +9,7 @@ import java.util.Scanner;
 public class MenuConsole {
   private final Scanner entrada;
   private final PrintStream saida;
+  private final CampanhaService campanhaService;
 
   /**
    * Cria o menu com os fluxos de entrada e saida informados.
@@ -15,19 +18,84 @@ public class MenuConsole {
    * @param saida fluxo de saida do menu
    */
   public MenuConsole(Scanner entrada, PrintStream saida) {
+    this(entrada, saida, null);
+  }
+
+  /**
+   * Cria o menu com os fluxos e o serviço de campanhas informados.
+   *
+   * @param entrada fluxo de entrada do menu
+   * @param saida fluxo de saida do menu
+   * @param campanhaService serviço de campanhas
+   */
+  public MenuConsole(Scanner entrada, PrintStream saida, CampanhaService campanhaService) {
     this.entrada = entrada;
     this.saida = saida;
+    this.campanhaService = campanhaService;
   }
 
   /** Exibe o menu ate que a opcao de sair seja selecionada. */
   public void executar() {
-    String opcao;
-    do {
+    while (true) {
+      saida.println("1 - Cadastrar campanha");
+      saida.println("2 - Listar campanhas");
       saida.println("0 - Sair");
       if (!entrada.hasNextLine()) {
         return;
       }
-      opcao = entrada.nextLine();
-    } while (!"0".equals(opcao));
+      String opcao = entrada.nextLine();
+      switch (opcao) {
+        case "1" -> cadastrarCampanha();
+        case "2" -> listarCampanhas();
+        case "0" -> {
+          return;
+        }
+        default -> saida.println("Opcao invalida");
+      }
+    }
+  }
+
+  private void cadastrarCampanha() {
+    if (campanhaService == null) {
+      throw new IllegalStateException("Servico de campanhas nao configurado");
+    }
+
+    saida.println("Nome da campanha:");
+    String nome = lerLinha();
+    saida.println("Sistema de RPG:");
+    String sistema = lerLinha();
+    saida.println("Nome do mestre:");
+    String mestre = lerLinha();
+    saida.println("Limite de jogadores:");
+    String limiteTexto = lerLinha();
+    try {
+      int limiteJogadores = Integer.parseInt(limiteTexto);
+      campanhaService.cadastrarCampanha(nome, sistema, mestre, limiteJogadores);
+      saida.println("Campanha cadastrada");
+    } catch (IllegalArgumentException excecao) {
+      saida.println(excecao.getMessage());
+    }
+  }
+
+  private void listarCampanhas() {
+    if (campanhaService == null) {
+      throw new IllegalStateException("Servico de campanhas nao configurado");
+    }
+    var campanhas = campanhaService.listarCampanhas();
+    if (campanhas.isEmpty()) {
+      saida.println("Nenhuma campanha cadastrada");
+      return;
+    }
+    for (Campanha campanha : campanhas) {
+      saida.println(campanha.getNome() + " - " + campanha.getSistema()
+          + " - " + campanha.getJogadores().size() + " jogadores");
+    }
+  }
+
+  private String lerLinha() {
+    if (!entrada.hasNextLine()) {
+      throw new IllegalStateException("Entrada encerrada durante o cadastro");
+    }
+    return entrada.nextLine();
   }
 }

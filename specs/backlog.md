@@ -35,7 +35,7 @@ Ordem definida por mim (Product Owner). Primeiro o que destrava o resto (estrutu
 | # | Descrição | Tipo | Requisitos | Status |
 |---|---|---|---|---|
 | 1 | Estrutura em camadas (`apresentacao`, `servico`, `repositorio`, `modelo`), menu de console vazio, Maven, JUnit, Checkstyle e CI | Arquitetura | RNF-02, RNF-03, RNF-04 | ✅ Feito ([PR #2](https://github.com/jwrowty/taverna/pull/2)) |
-| 2 | H1 — Cadastrar e listar campanhas | História | RF-01, RF-02 | ⬜ A fazer |
+| 2 | H1 — Cadastrar e listar campanhas | História | RF-01, RF-02 | ✅ Feito ([PR #3](https://github.com/jwrowty/taverna/pull/3)) |
 | 3 | H2 — Adicionar jogadores à campanha | História | RF-03, RNF-05 | ⬜ A fazer |
 | 4 | H3 — Agendar sessão com aviso aos jogadores (Observer) | História | RF-04, RF-05, RNF-01 | ⬜ A fazer |
 | 5 | README de execução, registro de IA e relatório de smells com refatoração | Documentação | — | ⬜ A fazer |
