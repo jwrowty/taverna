@@ -38,7 +38,7 @@ class SessaoServiceTest {
   }
 
   @Test
-  void rf04_deveAgendarSessaoFuturaComStatusEIdentificadorUnico() {
+  void rf04_deveAgendarSessaoFuturaComStatusAgendadaComIdUnico() {
     UUID idCampanha = criarCampanha("Astravia");
 
     sessaoService.agendar(idCampanha, LocalDateTime.of(2026, 12, 3, 19, 0));
