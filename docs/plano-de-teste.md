@@ -33,6 +33,9 @@ Exemplo principal: **item 4 — H3, agendar sessão**, seguindo os critérios da
 | 01/12/2026 | RF-01 (H1) | Cadastrar com limite 9: recusado com mensagem de erro | Aprovado | Teste manual no console |
 | 02/12/2026 | RF-03 (H2) | Limite 2: Ana e Bia entram; Caio recusado com "Campanha cheia" | Aprovado | Teste manual no console |
 | 02/12/2026 | RF-03 (H2) | Nome repetido na mesma campanha recusado | Aprovado | Teste manual no console |
+| 02/12/2026 | RF-04, RF-05 (H3) | Sessão futura criada e 2 avisos (Ana e Bia) | Aprovado | Teste manual no console |
+| 02/12/2026 | RF-04 (H3) | Segunda sessão no mesmo dia recusada; data no passado recusada | Aprovado | Teste manual no console |
+| 02/12/2026 | RF-04 (H3) | Data inexistente 31/02/2027 recusada com "Data inválida" | Aprovado | Achado do agente revisor, corrigido |
 
 ## 5. Cronograma previsto
 
