@@ -4,9 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import br.uepg.taverna.repositorio.CampanhaRepositorioEmMemoria;
+import br.uepg.taverna.repositorio.SessaoRepositorioEmMemoria;
 import br.uepg.taverna.servico.CampanhaService;
+import br.uepg.taverna.servico.SessaoService;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.time.Clock;
 import java.util.List;
 import java.util.Scanner;
 import org.junit.jupiter.api.Test;
@@ -14,15 +17,18 @@ import org.junit.jupiter.api.Test;
 class MenuConsoleJogadorTest {
   @Test
   void rf03_deveListarCampanhasNumeradasComAdicaoDeJogador() {
-    CampanhaService campanhaService =
-        new CampanhaService(new CampanhaRepositorioEmMemoria());
+    CampanhaRepositorioEmMemoria campanhaRepositorio = new CampanhaRepositorioEmMemoria();
+    CampanhaService campanhaService = new CampanhaService(campanhaRepositorio);
+    SessaoService sessaoService = new SessaoService(
+        campanhaRepositorio, new SessaoRepositorioEmMemoria(), Clock.systemDefaultZone());
     campanhaService.cadastrarCampanha("Zorya", "D&D", "Mestre 1", 3);
     campanhaService.cadastrarCampanha("Astravia", "Daggerheart", "Mestre 2", 3);
     ByteArrayOutputStream saida = new ByteArrayOutputStream();
     MenuConsole menu = new MenuConsole(
         new Scanner("3\n2\nLegolas\n0\n"),
         new PrintStream(saida),
-        campanhaService);
+        campanhaService,
+        sessaoService);
 
     menu.executar();
 
@@ -35,8 +41,10 @@ class MenuConsoleJogadorTest {
 
   @Test
   void rf03_deveExibirErroDoServicoAoRecusarInclusao() {
-    CampanhaService campanhaService =
-        new CampanhaService(new CampanhaRepositorioEmMemoria());
+    CampanhaRepositorioEmMemoria campanhaRepositorio = new CampanhaRepositorioEmMemoria();
+    CampanhaService campanhaService = new CampanhaService(campanhaRepositorio);
+    SessaoService sessaoService = new SessaoService(
+        campanhaRepositorio, new SessaoRepositorioEmMemoria(), Clock.systemDefaultZone());
     campanhaService.cadastrarCampanha("Astravia", "Daggerheart", "Mestre", 1);
     campanhaService.adicionarJogador(
         campanhaService.listarCampanhas().get(0).getId(), "Aragorn");
@@ -44,7 +52,8 @@ class MenuConsoleJogadorTest {
     MenuConsole menu = new MenuConsole(
         new Scanner("3\n1\nLegolas\n0\n"),
         new PrintStream(saida),
-        campanhaService);
+        campanhaService,
+        sessaoService);
 
     menu.executar();
 
@@ -53,14 +62,17 @@ class MenuConsoleJogadorTest {
 
   @Test
   void rf03_deveTratarNumeroInvalidoSemEncerrarMenu() {
-    CampanhaService campanhaService =
-        new CampanhaService(new CampanhaRepositorioEmMemoria());
+    CampanhaRepositorioEmMemoria campanhaRepositorio = new CampanhaRepositorioEmMemoria();
+    CampanhaService campanhaService = new CampanhaService(campanhaRepositorio);
+    SessaoService sessaoService = new SessaoService(
+        campanhaRepositorio, new SessaoRepositorioEmMemoria(), Clock.systemDefaultZone());
     campanhaService.cadastrarCampanha("Astravia", "Daggerheart", "Mestre", 3);
     ByteArrayOutputStream saida = new ByteArrayOutputStream();
     MenuConsole menu = new MenuConsole(
         new Scanner("3\ntexto\n3\n2\n0\n"),
         new PrintStream(saida),
-        campanhaService);
+        campanhaService,
+        sessaoService);
 
     menu.executar();
 

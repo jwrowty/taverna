@@ -25,7 +25,16 @@ mvn test       # roda os testes
 mvn verify     # testes + lint (o mesmo que o CI roda)
 ```
 
-> Comando para abrir o menu do sistema: completado no item 1 do backlog.
+Para abrir o sistema (menu de console):
+
+```bash
+mvn -q compile
+java -cp target/classes br.uepg.taverna.Main
+```
+
+Opções do menu: `1` cadastrar campanha, `2` listar campanhas, `3` adicionar jogador, `4` agendar sessão (data no formato `dd/MM/aaaa HH:mm`), `0` sair.
+
+**Fora desta entrega:** H4 (confirmar presença, RF-06), deixada no backlog por causa do prazo.
 
 ## Definição de pronto
 
